@@ -1,2 +1,2 @@
 # SSS2026
-Versione scritta sul branch main
+Corso di Strumenti di Sviluppo Software - UNIGE
