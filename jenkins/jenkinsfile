@@ -1,0 +1,29 @@
+pipeline {
+    agent any
+
+    stages {
+        stage('Check Workspace') {
+            steps {
+                sh 'ls -la && ls -la backend frontend'
+            }
+        }
+
+        stage('Build Backend') {
+            steps {
+                sh 'docker build -t banking-backend:jenkins ./backend'
+            }
+        }
+
+        stage('Build Frontend') {
+            steps {
+                sh 'docker build -t banking-frontend:jenkins ./frontend'
+            }
+        }
+
+        stage('Verify Docker Images') {
+            steps {
+                sh 'docker images | grep banking-'
+            }
+        }
+    }
+}
